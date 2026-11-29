@@ -14,19 +14,36 @@ Built by a two-person team ([@arv20](https://github.com/arv20) and [@nave-neptun
 | **Security** | bcrypt password hashing, Google OAuth, macOS Touch ID, reCAPTCHA v2 |
 | **Size** | 24 Java classes, about 6,800 lines, 5 FXML views, MVC structure |
 
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/discover.png" alt="Discover tab showing 34 real businesses found near ZIP 10012"><br><sub><b>Discover:</b> a live ZIP code search returning real businesses from OpenStreetMap, with recommendations below.</sub></td>
+    <td width="50%"><img src="docs/screenshots/smart-search-graph.png" alt="Smart Search force-directed graph of results for the query food"><br><sub><b>Smart Search:</b> TF-IDF results laid out by the force-directed graph after it settles.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/my-impact.png" alt="My Impact dashboard with stat cards, a bar chart and a pie chart"><br><sub><b>My Impact:</b> live stats and charts built from the user's favorites.</sub></td>
+    <td><img src="docs/screenshots/leaderboard.png" alt="Leaderboard ranking community members by impact score"><br><sub><b>Leaderboard:</b> community ranking by impact score, streak, and category.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/reviews.png" alt="Review dialog warning that a one-star rating contradicts positive review text"><br><sub><b>Reviews:</b> a one-star rating on glowing text triggers the mismatch warning, next to the human check.</sub></td>
+    <td><img src="docs/screenshots/dark-mode.png" alt="Discover tab in dark mode with a business detail panel open"><br><sub><b>Dark mode:</b> the high-contrast theme with a business's details and deals open.</sub></td>
+  </tr>
+</table>
+
 ## What's worth looking at
 
 If you have two minutes, these are the most interesting parts of the code.
 
-| Problem | Approach | Code |
-|---|---|---|
-| Answer natural-language questions with no paid AI API | TF-IDF vectors and cosine similarity, written from scratch and run on the device | [`LocalAIConcierge`](src/main/java/com/fbla/businessboost/util/LocalAIConcierge.java) |
-| Show how search results relate to each other | Force-directed graph with custom repulsion and damping physics, animated with an `AnimationTimer` | [`GraphVisualizer`](src/main/java/com/fbla/businessboost/util/GraphVisualizer.java) |
-| Keep the app usable when the network fails | 1-second network timeouts, then automatic fallback to local storage and a JSON cache | [`SupabaseClient`](src/main/java/com/fbla/businessboost/util/SupabaseClient.java), [`OfflineCache`](src/main/java/com/fbla/businessboost/util/OfflineCache.java) |
-| Turn raw map data into useful listings | Geocode the ZIP, query Overpass, then infer tags, price level, and descriptions from OSM metadata | [`BusinessFetcher`](src/main/java/com/fbla/businessboost/util/BusinessFetcher.java) |
-| Limit fake reviews | Rate limiting, a proof-of-work challenge, and trust scores that weight each rating | [`ReviewTrustEngine`](src/main/java/com/fbla/businessboost/util/ReviewTrustEngine.java) |
-| Recommend without other users' data | Content-based scoring against the tags of a user's favorites | [`RecommendationEngine`](src/main/java/com/fbla/businessboost/util/RecommendationEngine.java) |
-| Run web-only sign-in flows in a desktop app | Embedded local HTTP server that hosts reCAPTCHA and receives the OAuth redirect | [`CaptchaServer`](src/main/java/com/fbla/businessboost/util/CaptchaServer.java) |
+| Problem | Approach | Code | Screenshot |
+|---|---|---|---|
+| Answer natural-language questions with no paid AI API | TF-IDF vectors and cosine similarity, written from scratch and run on the device | [`LocalAIConcierge`](src/main/java/com/fbla/businessboost/util/LocalAIConcierge.java) | <img src="docs/screenshots/smart-search-graph.png" alt="Smart Search results" width="180"> |
+| Show how search results relate to each other | Force-directed graph with custom repulsion and damping physics, animated with an `AnimationTimer` | [`GraphVisualizer`](src/main/java/com/fbla/businessboost/util/GraphVisualizer.java) | <img src="docs/screenshots/smart-search-graph.png" alt="Force-directed graph" width="180"> |
+| Keep the app usable when the network fails | 1-second network timeouts, then automatic fallback to local storage and a JSON cache | [`SupabaseClient`](src/main/java/com/fbla/businessboost/util/SupabaseClient.java), [`OfflineCache`](src/main/java/com/fbla/businessboost/util/OfflineCache.java) |  |
+| Turn raw map data into useful listings | Geocode the ZIP, query Overpass, then infer tags, price level, and descriptions from OSM metadata | [`BusinessFetcher`](src/main/java/com/fbla/businessboost/util/BusinessFetcher.java) | <img src="docs/screenshots/discover.png" alt="Discover results" width="180"> |
+| Limit fake reviews | Rate limiting, a proof-of-work challenge, and trust scores that weight each rating | [`ReviewTrustEngine`](src/main/java/com/fbla/businessboost/util/ReviewTrustEngine.java) | <img src="docs/screenshots/reviews.png" alt="Review dialog with mismatch warning" width="180"> |
+| Recommend without other users' data | Content-based scoring against the tags of a user's favorites | [`RecommendationEngine`](src/main/java/com/fbla/businessboost/util/RecommendationEngine.java) | <img src="docs/screenshots/discover.png" alt="You Might Also Like recommendations" width="180"> |
+| Run web-only sign-in flows in a desktop app | Embedded local HTTP server that hosts reCAPTCHA and receives the OAuth redirect | [`CaptchaServer`](src/main/java/com/fbla/businessboost/util/CaptchaServer.java) |  |
 
 ## How it fits together
 
